@@ -1,0 +1,40 @@
+# Tandem UFSCar - banco PostgreSQL + programa de terminal
+#
+#   docker compose run --rm app    -> abre o programa (o banco sobe sozinho)
+#   docker compose down            -> desliga tudo (os dados continuam salvos)
+#   docker compose down -v         -> desliga e APAGA os dados (volta aos dados iniciais)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tandem
+      POSTGRES_USER: tandem
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-tandem123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+      # executados automaticamente na primeira vez (banco vazio)
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_dados_iniciais.sql:/docker-entrypoint-initdb.d/02_dados_iniciais.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tandem -d tandem"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: ./app
+    profiles: ["app"]          # só roda quando chamado com "docker compose run"
+    stdin_open: true           # permite digitar no terminal
+    tty: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: tandem
+      DB_USER: tandem
+      DB_PASSWORD: ${DB_PASSWORD:-tandem123}
+
+volumes:
+  dados:

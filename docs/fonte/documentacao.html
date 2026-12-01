@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tandem UFSCar – Documentação do Projeto Final</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm;
+          @bottom-right { content: counter(page); font: 9pt Helvetica, Arial, sans-serif; color: #666; } }
+  @page :first { @bottom-right { content: none; } }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d2329; }
+  h1 { font-size: 17pt; color: #1f4e79; border-bottom: 2px solid #1f4e79; padding-bottom: 4px; margin: 0 0 10px; break-before: page; }
+  h2 { font-size: 13pt; color: #1f4e79; margin: 16px 0 6px; break-after: avoid; }
+  p { margin: 5px 0 7px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.5pt; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #c7d0da; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #e8f0f8; }
+  code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; }
+  pre { background: #f4f6f8; border: 1px solid #dde3ea; padding: 7px 9px; font-size: 8.6pt; white-space: pre-wrap; break-inside: avoid; }
+  figure { margin: 10px 0 14px; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 9pt; color: #555; margin-top: 4px; }
+  .capa { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  .capa .inst { font-size: 12pt; line-height: 1.6; }
+  .capa .titulo { font-size: 26pt; color: #1f4e79; font-weight: bold; margin-top: 50mm; }
+  .capa .subtitulo { font-size: 14pt; color: #444; margin-top: 4mm; }
+  .capa .bloco { font-size: 11pt; text-align: left; margin: 0 auto; width: 70%; line-height: 1.8; }
+  .capa .repo { border: 2px solid #1f4e79; border-radius: 6px; padding: 8px; font-size: 11pt; margin: 8mm auto 0; width: 80%; }
+  .rel { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; background: #f8fafc; border-left: 3px solid #1f4e79; padding: 6px 10px; margin: 6px 0; line-height: 1.7; }
+  .decl { border: 1.5px solid #1f4e79; border-radius: 6px; padding: 10px 14px; background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <div class="inst">
+    <strong>Universidade Federal de São Carlos – UFSCar</strong><br>
+    Tópicos em Bancos de Dados e Engenharia de Software<br>
+    Professor: André de Freitas Smaira
+  </div>
+  <div>
+    <div class="titulo">Tandem UFSCar</div>
+    <div class="subtitulo">Sistema de Tandem Linguístico</div>
+    <div class="subtitulo">Projeto Final – Documentação e Modelagem</div>
+    <div class="repo"><strong>Repositório GitHub:</strong> https://github.com/louisonrch/tandem-ufscar</div>
+  </div>
+  <div class="bloco">
+    <strong>Integrantes:</strong><br>
+    NOME COMPLETO 1 – RA 000000<br>
+    NOME COMPLETO 2 – RA 000000<br>
+    NOME COMPLETO 3 – RA 000000
+  </div>
+  <div class="inst">São Carlos – dezembro de 2026</div>
+</section>
+
+<!-- 1 -->
+<h1>1. Introdução</h1>
+<h2>1.1 Contexto e problema</h2>
+<p>Na UFSCar, muitos estudantes brasileiros e internacionais desejam aprender ou praticar outros idiomas, mas têm dificuldade para encontrar parceiros com interesses linguísticos e horários compatíveis. Atualmente, essa busca acontece principalmente por meio de grupos de WhatsApp e redes sociais, dificultando a organização dos encontros.</p>
+<h2>1.2 Objetivo</h2>
+<p>O objetivo do sistema é conectar estudantes interessados em aprender e praticar diferentes idiomas, permitindo encontrar parceiros compatíveis, consultar disponibilidades e organizar encontros para a prática linguística.</p>
+<p>O sistema é um <strong>programa de terminal</strong> escrito em Python e ligado a um banco <strong>PostgreSQL</strong>. Sua funcionalidade principal é simples: o estudante informa <strong>seu nome</strong> e o <strong>idioma que quer aprender</strong>, e o programa mostra os estudantes que podem ensiná-lo, com e-mail, curso, nível, horários livres, horários em comum e se a troca é recíproca (o parceiro também quer aprender um idioma que o estudante ensina).</p>
+<h2>1.3 Dados armazenados</h2>
+<p>O banco armazena <strong>estudantes</strong> (nome, e-mail e curso), <strong>idiomas</strong> (nome), a relação entre estudantes e idiomas com o <strong>objetivo</strong> (aprender ou ensinar) e o <strong>nível de proficiência</strong>, as <strong>disponibilidades</strong> (dia da semana e horários) e os <strong>encontros</strong> (participantes, data, duração e local).</p>
+
+<!-- 2 -->
+<h1>2. Requisitos</h1>
+<h2>2.1 Requisitos funcionais</h2>
+<table>
+  <tr><th style="width:9%">Código</th><th>Descrição</th><th style="width:10%">Caso de uso</th></tr>
+  <tr><td>RF01</td><td>Buscar parceiro: a partir do nome do estudante e do idioma desejado, listar quem ensina esse idioma, com e-mail, curso, nível, disponibilidade, horários em comum e indicação de troca recíproca.</td><td>UC01</td></tr>
+  <tr><td>RF02</td><td>Cadastrar estudante (nome, e-mail e curso).</td><td>UC02</td></tr>
+  <tr><td>RF03</td><td>Adicionar a um estudante um idioma que ele quer aprender ou pode ensinar, com o nível (A1 a C2 ou nativo).</td><td>UC03</td></tr>
+  <tr><td>RF04</td><td>Adicionar um horário livre a um estudante (dia da semana, hora de início e de fim).</td><td>UC04</td></tr>
+  <tr><td>RF05</td><td>Marcar um encontro com data, hora, duração, local e pelo menos 2 participantes.</td><td>UC05</td></tr>
+  <tr><td>RF06</td><td>Listar os estudantes com os idiomas que ensinam e aprendem.</td><td>UC06</td></tr>
+  <tr><td>RF07</td><td>Listar os encontros com seus participantes.</td><td>UC07</td></tr>
+</table>
+<h2>2.2 Requisitos não funcionais</h2>
+<table>
+  <tr><th style="width:9%">Código</th><th>Descrição</th></tr>
+  <tr><td>RNF01</td><td>Os dados são armazenados em um banco PostgreSQL 16 (nada fica só na memória do programa).</td></tr>
+  <tr><td>RNF02</td><td>A integridade dos dados é garantida pelo banco: chaves primárias e estrangeiras, UNIQUE, NOT NULL e CHECK.</td></tr>
+  <tr><td>RNF03</td><td>Interface simples em modo texto (terminal), em português, com mensagens de erro claras.</td></tr>
+  <tr><td>RNF04</td><td>A busca aceita nomes de idiomas e de estudantes com ou sem acento e nomes parciais (ex.: “frances”, “Ana”).</td></tr>
+  <tr><td>RNF05</td><td>Comandos SQL parametrizados (proteção contra SQL injection) e senha do banco em variável de ambiente.</td></tr>
+  <tr><td>RNF06</td><td>Execução reproduzível com Docker Compose em Windows, Linux ou macOS.</td></tr>
+</table>
+<h2>2.3 Regras de negócio</h2>
+<table>
+  <tr><th style="width:8%">Código</th><th>Regra</th><th style="width:26%">Onde é garantida</th></tr>
+  <tr><td>RN01</td><td>O e-mail de cada estudante é único.</td><td>Banco (UNIQUE)</td></tr>
+  <tr><td>RN02</td><td>Para cada idioma, o estudante tem um só objetivo: APRENDER ou ENSINAR.</td><td>Banco (chave primária composta)</td></tr>
+  <tr><td>RN03</td><td>O nível deve ser A1, A2, B1, B2, C1, C2 ou NATIVO.</td><td>Banco (CHECK)</td></tr>
+  <tr><td>RN04</td><td>O dia da semana vai de 1 (segunda) a 7 (domingo) e a hora de fim é posterior à de início.</td><td>Banco (CHECK)</td></tr>
+  <tr><td>RN05</td><td>A duração de um encontro fica entre 15 e 240 minutos.</td><td>Banco (CHECK) e programa</td></tr>
+  <tr><td>RN06</td><td>Um encontro tem pelo menos 2 participantes diferentes.</td><td>Programa e banco (chave primária de participacao)</td></tr>
+  <tr><td>RN07</td><td>O encontro e seus participantes são gravados juntos (tudo ou nada).</td><td>Programa (transação)</td></tr>
+</table>
+
+<!-- 3 -->
+<h1>3. Casos de uso</h1>
+<p>O sistema tem um único ator, o <strong>Estudante</strong>, que usa o programa pelo terminal.</p>
+<figure>
+  <img src="../diagramas/casos_de_uso.svg" style="width:62%">
+  <figcaption>Figura 1 – Diagrama de casos de uso (UML).</figcaption>
+</figure>
+<table>
+  <tr><th style="width:8%">UC</th><th style="width:24%">Nome</th><th>Descrição</th><th style="width:8%">RF</th></tr>
+  <tr><td>UC01</td><td>Buscar parceiro</td><td>O estudante digita seu nome e o idioma desejado; o sistema lista quem ensina esse idioma, com contato, nível, horários e troca recíproca.</td><td>RF01</td></tr>
+  <tr><td>UC02</td><td>Cadastrar estudante</td><td>Informa nome, e-mail e curso; em seguida, pode adicionar idiomas e horários.</td><td>RF02</td></tr>
+  <tr><td>UC03</td><td>Adicionar idioma</td><td>Escolhe um idioma, o objetivo (aprender/ensinar) e o nível.</td><td>RF03</td></tr>
+  <tr><td>UC04</td><td>Adicionar horário livre</td><td>Informa o dia da semana e o intervalo de horas.</td><td>RF04</td></tr>
+  <tr><td>UC05</td><td>Marcar encontro</td><td>Informa data, hora, duração, local e os participantes.</td><td>RF05</td></tr>
+  <tr><td>UC06</td><td>Listar estudantes</td><td>Mostra todos os estudantes e seus idiomas.</td><td>RF06</td></tr>
+  <tr><td>UC07</td><td>Listar encontros</td><td>Mostra todos os encontros e seus participantes.</td><td>RF07</td></tr>
+</table>
+<h2>Fluxo do UC01 – Buscar parceiro</h2>
+<p><strong>Fluxo principal:</strong> 1) o estudante escolhe a opção 1; 2) digita seu nome; 3) digita o idioma que quer aprender; 4) o sistema consulta no banco quem tem esse idioma com objetivo ENSINAR e mostra os dados de cada pessoa, os horários em comum com o estudante e se a troca é recíproca.<br>
+<strong>Fluxos alternativos:</strong> idioma inexistente → o sistema mostra a lista de idiomas disponíveis; nome não cadastrado → o sistema mostra todos que ensinam o idioma (sem horários em comum); vários nomes parecidos → o sistema pede para escolher um; ninguém ensina o idioma → o sistema avisa.</p>
+
+<!-- 4 -->
+<h1>4. Modelagem conceitual (MER)</h1>
+<p>Notação de Chen, com a convenção de cardinalidade do brModelo (Heuser): o par (mín., máx.) ao lado de uma entidade indica com quantas ocorrências dela uma ocorrência da outra entidade se relaciona. Identificadores sublinhados.</p>
+<figure>
+  <img src="../diagramas/mer.svg" style="width:100%">
+  <figcaption>Figura 2 – Modelo Entidade-Relacionamento.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:17%">Relacionamento</th><th style="width:30%">Cardinalidade</th><th>Leitura</th></tr>
+  <tr><td>POSSUI<br><small>(objetivo, nível)</small></td><td>ESTUDANTE (0,N) – (0,N) IDIOMA – <strong>N:N</strong></td><td>Um estudante tem vários idiomas e um idioma pertence a vários estudantes. O objetivo e o nível são atributos do relacionamento, pois dependem do par estudante–idioma (alguém é nativo em português e A2 em francês).</td></tr>
+  <tr><td>INFORMA</td><td>ESTUDANTE (1,1) – (0,N) DISPONIBILIDADE – <strong>1:N</strong></td><td>Um estudante informa vários horários livres; cada horário pertence a um único estudante.</td></tr>
+  <tr><td>PARTICIPA</td><td>ESTUDANTE (2,N) – (0,N) ENCONTRO – <strong>N:N</strong></td><td>Um encontro reúne pelo menos 2 estudantes; um estudante participa de vários encontros.</td></tr>
+</table>
+
+<!-- 5 -->
+<h1>5. Modelo relacional</h1>
+<p>Chave primária <u>sublinhada</u>; chave estrangeira com <strong>#</strong>.</p>
+<div class="rel">
+ESTUDANTE (<u>id_estudante</u>, nome, email, curso)<br>
+IDIOMA (<u>id_idioma</u>, nome)<br>
+ESTUDANTE_IDIOMA (<u>#id_estudante, #id_idioma</u>, objetivo, nivel)<br>
+DISPONIBILIDADE (<u>id_disponibilidade</u>, #id_estudante, dia_semana, hora_inicio, hora_fim)<br>
+ENCONTRO (<u>id_encontro</u>, data_hora, duracao_min, local)<br>
+PARTICIPACAO (<u>#id_encontro, #id_estudante</u>)
+</div>
+<p>Mapeamento: cada entidade virou uma tabela; o relacionamento 1:N (INFORMA) virou a chave estrangeira <code>id_estudante</code> em DISPONIBILIDADE; os relacionamentos N:N (POSSUI e PARTICIPA) viraram as tabelas associativas ESTUDANTE_IDIOMA e PARTICIPACAO, com chave primária composta.</p>
+<figure>
+  <img src="../diagramas/modelo_relacional.png" style="width:100%">
+  <figcaption>Figura 3 – Diagrama do modelo relacional (Mermaid).</figcaption>
+</figure>
+<table>
+  <tr><th style="width:20%">Tabela</th><th>Restrições de integridade</th></tr>
+  <tr><td>estudante</td><td>PK id_estudante; email UNIQUE; nome, email e curso NOT NULL.</td></tr>
+  <tr><td>idioma</td><td>PK id_idioma; nome UNIQUE e NOT NULL.</td></tr>
+  <tr><td>estudante_idioma</td><td>PK (id_estudante, id_idioma); FKs para estudante (ON DELETE CASCADE) e idioma; CHECK objetivo ∈ {APRENDER, ENSINAR}; CHECK nível ∈ {A1…C2, NATIVO}.</td></tr>
+  <tr><td>disponibilidade</td><td>PK id_disponibilidade; FK estudante (ON DELETE CASCADE); CHECK dia 1–7; CHECK hora_fim &gt; hora_inicio.</td></tr>
+  <tr><td>encontro</td><td>PK id_encontro; data_hora e local NOT NULL; CHECK duração entre 15 e 240.</td></tr>
+  <tr><td>participacao</td><td>PK (id_encontro, id_estudante); FKs para encontro e estudante (ON DELETE CASCADE).</td></tr>
+</table>
+
+<!-- 6 -->
+<h1>6. Implementação</h1>
+<p><strong>Tecnologias:</strong> PostgreSQL 16, Python 3.12 com a biblioteca <code>psycopg</code> 3, Docker e Docker Compose. O programa está em um único arquivo, <code>app/tandem.py</code>: um menu chama uma função para cada caso de uso, e cada função executa comandos SQL no banco. Os scripts <code>sql/01_schema.sql</code> (tabelas) e <code>sql/02_dados_iniciais.sql</code> (8 estudantes fictícios, 6 idiomas, horários e 3 encontros) preparam o banco a partir do zero.</p>
+<p>Consulta principal da busca de parceiro (UC01):</p>
+<pre>SELECT e.id_estudante, e.nome, e.email, e.curso, ei.nivel
+  FROM estudante e
+  JOIN estudante_idioma ei ON ei.id_estudante = e.id_estudante
+ WHERE ei.id_idioma = %s
+   AND ei.objetivo = 'ENSINAR'
+   AND e.id_estudante &lt;&gt; %s
+ ORDER BY e.nome;</pre>
+<figure><img src="../telas/busca.png" style="width:72%"><figcaption>Figura 4 – Busca de parceiro: “Ana” quer aprender francês.</figcaption></figure>
+<figure><img src="../telas/cadastro.png" style="width:72%"><figcaption>Figura 5 – Cadastro de um estudante, com um idioma, um erro de nível tratado e um horário livre.</figcaption></figure>
+<figure><img src="../telas/encontro.png" style="width:72%"><figcaption>Figura 6 – Marcação de um encontro e listagem dos encontros.</figcaption></figure>
+<figure><img src="../telas/psql.png" style="width:80%"><figcaption>Figura 7 – Conferência no PostgreSQL: o estudante cadastrado pelo programa está gravado no banco.</figcaption></figure>
+
+<!-- 7 -->
+<h1>7. Como executar</h1>
+<p>Instruções completas no <code>README.md</code> do repositório. Com o Docker Desktop aberto, dentro da pasta do projeto:</p>
+<pre>docker compose run --rm app        # abre o programa (o banco é criado sozinho na 1ª vez)
+docker compose exec db psql -U tandem -d tandem    # consultar o banco em SQL
+docker compose down                # desliga (os dados continuam salvos)
+docker compose down -v             # desliga e apaga os dados (volta aos dados iniciais)</pre>
+<p>Sem Docker: criar o banco <code>tandem</code> no PostgreSQL, executar <code>sql/01_schema.sql</code> e depois <code>sql/02_dados_iniciais.sql</code>, instalar <code>pip install -r app/requirements.txt</code> e rodar <code>python app/tandem.py</code>.</p>
+
+<h2 style="margin-top:26px">8. Declaração de Uso de Inteligência Artificial</h2>
+<div class="decl">
+<p>Declaramos que utilizamos a seguinte ferramenta de Inteligência Artificial: <strong>Claude (Anthropic)</strong>. Ela foi utilizada para apoio na modelagem do banco de dados, na escrita do código do programa e dos scripts SQL, na configuração do Docker, na geração dos diagramas e na redação desta documentação. Todo o material foi revisado e testado pelo grupo. Declaramos que os artefatos avaliativos foram elaborados pelo grupo, conforme a política de integridade acadêmica da disciplina.</p>
+</div>
+
+</body>
+</html>
