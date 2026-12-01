@@ -304,51 +304,7 @@ def marcar_encontro(conn):
         print(f"  Encontro nº {id_enc} marcado com {', '.join(n for _, n in participantes)}.")
     except (psycopg.errors.CheckViolation, psycopg.errors.InvalidTextRepresentation):
         print("  Erro: a duração deve ser um número entre 15 e 240 minutos.")
-
-
-# ----------------------------------------------------------------------
-# 6) e 7) Listagens
-# ----------------------------------------------------------------------
-def listar_estudantes(conn):
-    print("\n--- ESTUDANTES ---")
-    linhas = conn.execute(
-        """
-        SELECT e.nome, e.curso,
-               string_agg(i.nome || ' (' || ei.nivel || ')', ', ' ORDER BY i.nome)
-                   FILTER (WHERE ei.objetivo = 'ENSINAR')  AS ensina,
-               string_agg(i.nome || ' (' || ei.nivel || ')', ', ' ORDER BY i.nome)
-                   FILTER (WHERE ei.objetivo = 'APRENDER') AS aprende
-          FROM estudante e
-          LEFT JOIN estudante_idioma ei ON ei.id_estudante = e.id_estudante
-          LEFT JOIN idioma i ON i.id_idioma = ei.id_idioma
-         GROUP BY e.id_estudante
-         ORDER BY e.nome
-        """
-    ).fetchall()
-    for nome, curso, ensina, aprende in linhas:
-        print(f"  {nome} ({curso})")
-        print(f"     ensina: {ensina or '-'}   |   aprende: {aprende or '-'}")
-
-
-def listar_encontros(conn):
-    print("\n--- ENCONTROS ---")
-    linhas = conn.execute(
-        """
-        SELECT en.id_encontro, en.data_hora, en.duracao_min, en.local,
-               string_agg(e.nome, ', ' ORDER BY e.nome)
-          FROM encontro en
-          JOIN participacao p ON p.id_encontro = en.id_encontro
-          JOIN estudante e ON e.id_estudante = p.id_estudante
-         GROUP BY en.id_encontro
-         ORDER BY en.data_hora
-        """
-    ).fetchall()
-    if not linhas:
-        print("  Nenhum encontro marcado.")
-    for id_enc, data_hora, duracao, local, nomes in linhas:
-        print(f"  nº {id_enc} | {data_hora:%d/%m/%Y %H:%M} | {duracao} min | {local}")
-        print(f"         participantes: {nomes}")
-
+        
 
 # ----------------------------------------------------------------------
 # Menu principal
