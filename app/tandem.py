@@ -314,9 +314,7 @@ MENU = {
     "2": ("Cadastrar estudante", cadastrar_estudante),
     "3": ("Adicionar idioma a um estudante", adicionar_idioma),
     "4": ("Adicionar horário livre", adicionar_disponibilidade),
-    "5": ("Marcar encontro", marcar_encontro),
-    "6": ("Listar estudantes", listar_estudantes),
-    "7": ("Listar encontros", listar_encontros),
+    "5": ("Marcar encontro", marcar_encontro),    
 }
 
 
