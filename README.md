@@ -34,7 +34,7 @@ Ambiente utilizado
 | PostgreSQL | 16 (imagem Docker `postgres:16`) |
 | Python | 3.12 (imagem Docker `python:3.12-slim`) |
 | Biblioteca de acesso ao banco | psycopg 3.3.9 |
-| Docker Desktop | 4.100.1 |
+| Docker Desktop | 5.8.1 |
 
 Estrutura
 
@@ -57,21 +57,44 @@ Pré-requisito: Docker Desktop aberto ("Engine running").
 
 1. Baixe o projeto (botão Code → Download ZIP no GitHub) e extraia.
 2. Abra um terminal dentro da pasta do projeto.
-3. Rode: docker compose run --rm app
+3. Rode: docker compose run --rm -i app
 
-Na primeira vez o Docker baixa o PostgreSQL e o Python (alguns minutos), cria o banco e executa automaticamente `01_schema.sql` e `02_dados_iniciais.sql`. Depois o menu aparece.
+Caso ocorram problemas de interação com o teclado no PowerShell do Windows, abra o Prompt de Comando (CMD) na pasta do projeto e execute:
+
+docker compose run --rm -i app
+
+Essa alternativa foi testada com sucesso no Windows 11.
+
+Na primeira vez, o Docker baixa o PostgreSQL e o Python, constrói a aplicação, cria o banco e executa automaticamente 01_schema.sql e 02_dados_iniciais.sql. Depois, o menu aparece.
+
+Não é necessário instalar Python ou PostgreSQL separadamente.
 
 Comandos úteis:
 
 | Comando | O que faz |
 |---|---|
 | `docker compose run --rm app` | Abre o programa (o banco sobe sozinho) |
-| `docker compose exec db psql -U tandem -d tandem` | Abre o PostgreSQL para fazer consultas SQL (digite `\q` para sair) |
-| `docker compose exec -T db psql -U tandem -d tandem < sql/03_consultas.sql` | Mostra os dados gravados (no Windows PowerShell: `Get-Content sql/03_consultas.sql \| docker compose exec -T db psql -U tandem -d tandem`) |
+| `docker compose run --rm -i app` | Abre o programa pelo CMD com entrada interativa |
+| `docker compose build app` | Constrói a imagem da aplicação |
+| `docker compose ps` | Lista os contêineres em execução |
+| `docker compose logs` | Mostra os logs disponíveis dos serviços |
+| `docker compose logs db` | Mostra os logs do PostgreSQL |
+| `docker compose logs -f db` | Acompanha os logs do PostgreSQL em tempo real |
+| `docker compose exec db psql -U tandem -d tandem` | Abre o PostgreSQL para consultas SQL (digite `\q` para sair) |
+| `docker compose exec -T db psql -U tandem -d tandem < sql/03_consultas.sql` | Mostra os dados gravados pelo CMD ou terminal Linux |
+| `Get-Content sql/03_consultas.sql \| docker compose exec -T db psql -U tandem -d tandem` | Mostra os dados gravados pelo PowerShell |
 | `docker compose down` | Desliga tudo (os dados continuam salvos) |
-| `docker compose down -v` | Desliga e **apaga** os dados (na próxima vez o banco volta aos dados iniciais) |
+| `docker compose down -v` | Desliga e **apaga** os dados (na próxima vez, o banco volta aos dados iniciais) |
 
-A senha padrão do banco é `tandem123`. Para trocá-la, copie `.env.example` para `.env` e altere `DB_PASSWORD` (antes da primeira execução, ou depois de `docker compose down -v`).
+Para executar o script de consultas pelo PowerShell:
+
+Get-Content sql/03_consultas.sql | docker compose exec -T db psql -U tandem -d tandem
+
+Os logs da aplicação são apresentados diretamente no terminal durante sua execução. O contêiner da aplicação é removido automaticamente após o encerramento pelo parâmetro --rm.
+
+A senha padrão do banco é tandem123, destinada aos testes locais. Para trocá-la, crie um arquivo .env na pasta principal do projeto e defina a variável DB_PASSWORD com a senha desejada, antes da primeira inicialização do banco.
+
+A criação desse arquivo é opcional. O arquivo .env não deve ser enviado ao GitHub. Caso o banco já tenha sido inicializado, alterar essa variável não modifica automaticamente a senha existente.
 
 Banco de dados
 
