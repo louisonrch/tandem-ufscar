@@ -4,15 +4,7 @@ Projeto final
 
 Muitos estudantes brasileiros e internacionais da UFSCar querem praticar idiomas, mas procuram parceiros em grupos de WhatsApp. O Tandem UFSCar é um programa de terminal ligado a um banco PostgreSQL: você informa seu nome e o idioma que quer aprender, e o programa mostra quem pode te ensinar (e-mail, curso, nível, horários livres, horários em comum e se a troca é recíproca). Também é possível cadastrar estudantes, idiomas, horários e marcar encontros.
 
-========== TANDEM UFSCar ==========
- 1 - Buscar parceiro para aprender um idioma
- 2 - Cadastrar estudante
- 3 - Adicionar idioma a um estudante
- 4 - Adicionar horário livre
- 5 - Marcar encontro
- 6 - Listar estudantes
- 7 - Listar encontros
- 0 - Sair
+ TANDEM UFSCar : Buscar parceiro para aprender um idioma, Cadastrar estudante, Adicionar idioma a um estudante, Adicionar horário livre, Marcar encontro, Listar estudantes, Listar encontros, Sair
 
 Exemplo da opção 1:
 
