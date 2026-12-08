@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.5"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="220" y="25" width="360" height="520" rx="8" fill="#fafcff" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="400" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">Sistema Tandem UFSCar</text>
+<line x1="107" y1="295" x2="270.0" y2="85.0" stroke="#333" stroke-width="1.2"/>
+<line x1="107" y1="295" x2="270.0" y2="155.0" stroke="#333" stroke-width="1.2"/>
+<line x1="107" y1="295" x2="270.0" y2="225.0" stroke="#333" stroke-width="1.2"/>
+<line x1="107" y1="295" x2="270.0" y2="295.0" stroke="#333" stroke-width="1.2"/>
+<line x1="107" y1="295" x2="270.0" y2="365.0" stroke="#333" stroke-width="1.2"/>
+<line x1="107" y1="295" x2="270.0" y2="435.0" stroke="#333" stroke-width="1.2"/>
+<line x1="107" y1="295" x2="270.0" y2="505.0" stroke="#333" stroke-width="1.2"/>
+<ellipse cx="400" cy="85" rx="130" ry="28" fill="#fff2cc" stroke="#b8860b" stroke-width="1.4"/>
+<text x="400" y="81" text-anchor="middle" font-size="13">UC01 Buscar parceiro</text>
+<text x="400" y="97" text-anchor="middle" font-size="13">(nome + idioma desejado)</text>
+<ellipse cx="400" cy="155" rx="130" ry="28" fill="#fff2cc" stroke="#b8860b" stroke-width="1.4"/>
+<text x="400" y="159" text-anchor="middle" font-size="13">UC02 Cadastrar estudante</text>
+<ellipse cx="400" cy="225" rx="130" ry="28" fill="#fff2cc" stroke="#b8860b" stroke-width="1.4"/>
+<text x="400" y="221" text-anchor="middle" font-size="13">UC03 Adicionar idioma</text>
+<text x="400" y="237" text-anchor="middle" font-size="13">(aprender/ensinar + nível)</text>
+<ellipse cx="400" cy="295" rx="130" ry="28" fill="#fff2cc" stroke="#b8860b" stroke-width="1.4"/>
+<text x="400" y="291" text-anchor="middle" font-size="13">UC04 Adicionar</text>
+<text x="400" y="307" text-anchor="middle" font-size="13">horário livre</text>
+<ellipse cx="400" cy="365" rx="130" ry="28" fill="#fff2cc" stroke="#b8860b" stroke-width="1.4"/>
+<text x="400" y="369" text-anchor="middle" font-size="13">UC05 Marcar encontro</text>
+<ellipse cx="400" cy="435" rx="130" ry="28" fill="#fff2cc" stroke="#b8860b" stroke-width="1.4"/>
+<text x="400" y="439" text-anchor="middle" font-size="13">UC06 Listar estudantes</text>
+<ellipse cx="400" cy="505" rx="130" ry="28" fill="#fff2cc" stroke="#b8860b" stroke-width="1.4"/>
+<text x="400" y="509" text-anchor="middle" font-size="13">UC07 Listar encontros</text>
+<g stroke="#1d2329" stroke-width="2" fill="none"><circle cx="85" cy="262" r="11"/><line x1="85" y1="273" x2="85" y2="305"/><line x1="67" y1="285" x2="103" y2="285"/><line x1="85" y1="305" x2="71" y2="328"/><line x1="85" y1="305" x2="99" y2="328"/></g><text x="85" y="348" text-anchor="middle" font-size="14" font-weight="bold">Estudante</text>
+</svg>
