@@ -1,8 +1,3 @@
--- =====================================================================
--- Tandem UFSCar - Script 03: consultas para conferir os dados no banco
--- (úteis na apresentação para mostrar que o programa gravou no PostgreSQL)
--- =====================================================================
-
 -- Estudantes cadastrados (os mais recentes primeiro)
 SELECT * FROM estudante ORDER BY id_estudante DESC;
 
