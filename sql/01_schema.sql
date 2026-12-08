@@ -1,9 +1,3 @@
--- =====================================================================
--- Tandem UFSCar - Script 01: criação das tabelas (DDL)
--- SGBD: PostgreSQL 16
--- Pode ser executado de novo: apaga e recria as tabelas.
--- =====================================================================
-
 SET client_min_messages = warning;
 
 DROP TABLE IF EXISTS participacao     CASCADE;
